@@ -55,9 +55,21 @@ vim.o.clipboard = "unnamedplus" -- yank/paste use the system clipboard, so
                                 -- Over SSH this uses OSC52 automatically.
 if vim.fn.has("wsl") == 1 then
   -- On WSL, skip the win32yank.exe dance: copy via OSC52 escape codes,
-  -- which the terminal forwards to the Windows clipboard. (Pasting INTO nvim
-  -- works regardless via the terminal's own paste, Ctrl+Shift+V.)
-  vim.g.clipboard = "osc52"
+  -- which the terminal forwards to the Windows clipboard. Paste reads
+  -- Neovim's local register instead of querying OSC52 (many terminals block
+  -- OSC52 reads, which stalls `p`); paste from Windows with Ctrl+Shift+V.
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return {
+      vim.fn.split(vim.fn.getreg(""), "\n"),
+      vim.fn.getregtype(""),
+    }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
 end
 vim.o.mouse = "a"               -- mouse works in all modes (resize splits,
                                 -- click to move); scrolling feels native

@@ -31,11 +31,15 @@ HISTSIZE=32768
 SAVEHIST=32768
 HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
 
-# Arrow keys: history search matching current input
+# Arrow keys: history search matching current input (CSI + SS3 / app mode)
 bindkey "^[[A" history-search-backward
+bindkey "^[OA" history-search-backward
 bindkey "^[[B" history-search-forward
+bindkey "^[OB" history-search-forward
 bindkey "^[[C" forward-char
+bindkey "^[OC" forward-char
 bindkey "^[[D" backward-char
+bindkey "^[OD" backward-char
 
 # --- Completion ---
 autoload -Uz compinit
@@ -72,8 +76,25 @@ DOTFILES=~/github/erlorenz/dotfiles
 # Editing a config edits the repo. dots = git in that repo:
 #   dots st / dots diff / dotsync (commit+push) / dotpull (pull+relink)
 alias dots='git -C $DOTFILES'
-alias dotsync='git -C $DOTFILES add -A && git -C $DOTFILES commit -m "sync from $(hostname -s)" && git -C $DOTFILES push'
 alias dotpull='git -C $DOTFILES pull --ff-only && mise dot apply'
+dotsync() {
+  local status_out ahead
+  status_out=$(git -C $DOTFILES status --short)
+  if [[ -n $status_out ]]; then
+    print -r -- "$status_out"
+    printf "Commit and push to public dotfiles repo? [y/N] "
+    read -q || { echo; return 1; }
+    echo
+    git -C $DOTFILES add -A &&
+      git -C $DOTFILES commit -m "sync from ${HOST%%.*}" || return
+  fi
+  ahead=$(git -C $DOTFILES rev-list --count '@{u}..HEAD' 2>/dev/null) || ahead=0
+  if (( ahead > 0 )); then
+    git -C $DOTFILES push
+  elif [[ -z $status_out ]]; then
+    echo "dotfiles: already up to date"
+  fi
+}
 
 # Nudge once an hour if dotfiles have uncommitted or unpushed changes,
 # so syncing doesn't rely on memory.
@@ -114,17 +135,26 @@ zd() {
 }
 
 # Tools
-alias c='claude'
 # Agents in their "auto" mode: a reviewer approves safe actions and stops
 # risky ones, instead of skipping every check.
 alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
-alias cy='codex --approve-for-me'  # Codex (Omarchy uses the same flag)
-alias ca='agy --mode auto'         # Antigravity
+alias cy='printf "\033[2J\033[3J\033[H" && codex --approve-for-me'  # Codex (Omarchy uses the same flag)
+alias ca='printf "\033[2J\033[3J\033[H" && agy --mode auto'         # Antigravity
 alias oc='opencode'
 alias d='docker'
 
 # --- OS-specific ---
 if [[ $OSTYPE == darwin* ]]; then
+  # macOS /etc/zprofile runs path_helper after .zshenv, moving /usr/bin ahead
+  # of user/Homebrew paths. Re-prepend them before tool inits (path is unique).
+  path=(
+    $HOME/{,s}bin(N)
+    $HOME/.local/{,s}bin(N)
+    /opt/{homebrew,local}/{,s}bin(N)
+    /usr/local/{,s}bin(N)
+    $HOME/go/bin(N)
+    $path
+  )
   # OrbStack: command-line tools and docker integration
   source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 elif [[ -n $WSL_DISTRO_NAME ]]; then

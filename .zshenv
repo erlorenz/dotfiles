@@ -37,9 +37,13 @@ path=(
 )
 
 # --- SSH Agent ---
-# macOS: 1Password's agent. Guarded so Linux/WSL keeps its own agent.
-# (This lives here, not in os.zsh, because non-interactive shells need it.)
-[[ $OSTYPE == darwin* ]] && export SSH_AUTH_SOCK=$XDG_CONFIG_HOME/op/agent.sock
+# Guarded with -S (socket exists) so fresh machines or machines without
+# 1Password keep their default agent, and non-interactive shells get it too.
+if [[ $OSTYPE == darwin* && -S $XDG_CONFIG_HOME/op/agent.sock ]]; then
+  export SSH_AUTH_SOCK=$XDG_CONFIG_HOME/op/agent.sock
+elif [[ -n $WSL_DISTRO_NAME && -S ${XDG_RUNTIME_DIR:-}/1password-agent.sock ]]; then
+  export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/1password-agent.sock
+fi
 
 
 

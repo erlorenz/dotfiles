@@ -46,7 +46,7 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.enable({
   "gopls",        -- Go         (mise: gopls)
-  "vtsls",        -- TS/JS      (mise: npm:@vtsls/language-server)
+  "ts_ls",        -- TS/JS      (mise: npm:typescript-language-server)
   "lua_ls",       -- Lua        (mise: lua-language-server)
   "basedpyright", -- Python     (mise: npm:basedpyright)
   "taplo",        -- TOML       (mise: taplo) — schema checks for mise config
@@ -67,7 +67,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 
     -- Format-on-save for Go only: gofmt is the same everywhere. Other
-    -- servers' formatters (vtsls, lua_ls, taplo) would fight the project's
+    -- servers' formatters (ts_ls, lua_ls, taplo) would fight the project's
     -- own formatter (prettier, biome...) and add noise to agents' diffs.
     -- Format by hand with :lua vim.lsp.buf.format() when wanted.
     if client.name == "gopls" and client:supports_method("textDocument/formatting") then

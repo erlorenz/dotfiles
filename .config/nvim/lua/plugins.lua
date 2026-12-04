@@ -51,7 +51,7 @@ vim.cmd.colorscheme("tokyonight-night")
 -- === Treesitter ===========================================================
 
 -- nvim ships c, lua, vim, vimdoc, query, markdown parsers; install the rest.
-require("nvim-treesitter").install({
+local ts_install = require("nvim-treesitter").install({
   "go", "gomod", "gosum",
   "javascript", "typescript", "tsx", "jsdoc",
   "python", "ruby",
@@ -60,6 +60,10 @@ require("nvim-treesitter").install({
   "bash", "dockerfile", "sql",
   "markdown_inline", "gitcommit", "diff",
 })
+-- Headless first boot (mise bootstrap): wait so parsers aren't killed mid-build.
+if ts_install and #vim.api.nvim_list_uis() == 0 then
+  ts_install:wait(300000)
+end
 
 -- Native treesitter highlighting + treesitter indent wherever a parser exists.
 vim.api.nvim_create_autocmd("FileType", {

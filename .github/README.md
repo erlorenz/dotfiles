@@ -38,31 +38,34 @@ uncommitted or unpushed — that's the reminder to `dotsync`.
 ```sh
 xcode-select --install
 # install Homebrew: https://brew.sh  (Homebrew is the Mac's apt; it comes first)
-brew install mise gh
-gh auth login
+brew install mise
 mise bootstrap --from https://github.com/erlorenz/dotfiles.git \
   --from-dir ~/github/erlorenz/dotfiles --config-dir .config/mise
+gh auth login
 ```
 
 **WSL / Ubuntu**
 
 ```sh
 sudo apt update && sudo apt install -y git curl zsh build-essential unzip \
-  libssl-dev libyaml-dev zlib1g-dev
+  libssl-dev libyaml-dev zlib1g-dev libicu-dev
 curl https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
 mise bootstrap --from https://github.com/erlorenz/dotfiles.git \
   --from-dir ~/github/erlorenz/dotfiles --config-dir .config/mise
+gh auth login
 ```
 
 **Omarchy / Arch**
 
 ```sh
 sudo pacman -S --needed git zsh base-devel unzip libyaml openssl mise
+# Omarchy ships its own nvim/starship/lazygit configs — move them aside if `mise dot apply` reports conflicts
 mise bootstrap --from https://github.com/erlorenz/dotfiles.git \
   --from-dir ~/github/erlorenz/dotfiles --config-dir .config/mise
+gh auth login
 ```
 
-Bootstrap links dotfiles, installs every mise tool, then runs the `bootstrap` task (zsh plugins, first neovim boot with
+Bootstrap links dotfiles, installs every mise tool, then runs the `bootstrap` task (repo git identity + `hk`/`gitleaks` hook, zsh plugins, first neovim boot with
 plugin versions from `nvim-pack-lock.json`). Safe to re-run any time. Then
 `chsh -s "$(command -v zsh)"` once.
 
@@ -71,8 +74,9 @@ Git identity is per machine and never in this repo:
 ```sh
 git config --file ~/.gitconfig user.name  "Your Name"
 git config --file ~/.gitconfig user.email "you@example.com"
-``` Work machine: see
-[WORK-SETUP.md](WORK-SETUP.md).
+```
+
+Work machine: see [WORK-SETUP.md](WORK-SETUP.md).
 
 ## Where things go (the rules)
 

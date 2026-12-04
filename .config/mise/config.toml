@@ -30,7 +30,8 @@ neovim = "latest"
 # nvim, Claude Code's LSP integration, scripts.
 "go:golang.org/x/tools/gopls" = "latest"      # Go
 lua-language-server = "latest"                # Lua (nvim config)
-"npm:@vtsls/language-server" = "latest"       # TypeScript/JavaScript
+"npm:typescript-language-server" = "latest"   # TypeScript/JavaScript (nvim + Claude Code)
+"npm:typescript" = "latest"                   # tsserver fallback for typescript-language-server
 "npm:basedpyright" = "latest"                 # Python (npm build avoids the
                                               # pipx/python bootstrap circle)
 taplo = "latest"                              # TOML (mise config schemas)
@@ -61,6 +62,7 @@ powershell = "latest"  # pwsh — work scripts, same shell as Windows
 # --- Git hooks (global for `hk init` in new repos; repos pin their own) ---
 hk = "latest"          # git hook runner, config in hk.pkl
 pkl = "latest"         # hk.pkl config language
+gitleaks = "latest"    # secret scanner (wired into hk pre-commit hook)
 
 # === Dotfiles ===============================================================
 # Sources live in the repo (dotfiles.root) at the same home-relative path (no `source`
@@ -75,7 +77,6 @@ pkl = "latest"         # hk.pkl config language
 "~/.config/starship.toml" = { variants = [{ os = "unix" }] }
 "~/.claude/settings.json" = { variants = [{ os = "unix" }] }
 "~/.config/lazygit/config.yml" = { variants = [{ os = "unix" }] }
-"~/.config/btop" = { variants = [{ os = "unix" }] }
 # gh: settings only. hosts.yml (auth token) stays per machine: gh auth login
 "~/.config/gh/config.yml" = { variants = [{ os = "unix" }] }
 # Herdr.app: Mac keys = Mac defaults + the Windows/Linux shortcuts merged in.
@@ -84,10 +85,18 @@ pkl = "latest"         # hk.pkl config language
 
 # === Bootstrap task (runs last in `mise bootstrap`; safe to repeat) ==========
 [tasks.bootstrap]
-description = "Clone zsh plugins and first-boot neovim"
+description = "Configure repo identity/hooks, clone zsh plugins, and first-boot neovim"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
+dotfiles="$HOME/github/erlorenz/dotfiles"
+if [ -d "$dotfiles/.git" ]; then
+  # Public repo: pin GitHub no-reply identity per clone so work/real email
+  # from ~/.gitconfig never lands in git history.
+  git -C "$dotfiles" config user.name "erlorenz"
+  git -C "$dotfiles" config user.email "38394390+erlorenz@users.noreply.github.com"
+  (cd "$dotfiles" && hk install)
+fi
 plugins="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
 if [ ! -d "$plugins/zsh-autosuggestions" ]; then
   mkdir -p "$plugins"

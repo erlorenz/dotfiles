@@ -15,7 +15,7 @@ wsl -l                         # note the distro name for step 3
 
 ```sh
 sudo apt update && sudo apt install -y git curl zsh build-essential unzip \
-  libssl-dev libyaml-dev zlib1g-dev
+  libssl-dev libyaml-dev zlib1g-dev libicu-dev
 curl https://mise.run | sh && export PATH="$HOME/.local/bin:$PATH"
 
 # repo is public: clone over HTTPS, no keys needed
@@ -72,12 +72,9 @@ setup, invisible afterwards, keys stay in 1Password with Windows Hello.
    ```
 
    Then: `systemctl --user enable --now 1password-agent`
-5. **WSL**: point the shell at it in `~/.config/zsh/local.zsh` (machine-local,
-   untracked — exactly what that hook is for):
-
-   ```sh
-   export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/1password-agent.sock
-   ```
+5. **WSL**: `.zshenv` detects `$XDG_RUNTIME_DIR/1password-agent.sock`
+   automatically (for both interactive and non-interactive shells) once the
+   service is running — just open a new shell.
 
 Verify with `ssh-add -l` (should list your 1Password keys and trigger a
 Windows Hello prompt). If this ever feels like too much, the pragmatic
