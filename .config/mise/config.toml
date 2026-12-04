@@ -1,0 +1,100 @@
+# Global mise config — lives in ~/github/erlorenz/dotfiles/.config/mise (~/.config/mise is a
+# symlink to it), so this file is versioned with everything else.
+#
+# What this file does:
+#   [tools]              every runtime + dev CLI, identical on every machine
+#   [dotfiles]           which repo files get linked where (mise dot apply)
+#   [tasks.bootstrap]    one-time setup steps (zsh plugins, nvim first boot)
+#
+# The rule: if it should exist on a fresh dev box, it goes here.
+# OS package managers (brew/winget/apt/pacman) only handle GUI + system-level
+# things mise can't: OrbStack/Docker, GUI apps, build deps, sqlite, and tools
+# with no macOS build in mise (btop -> brew on mac).
+# Project-specific tools (golangci-lint, goose, templ, netlify, sanity,
+# dataverse/powerapps...) are pinned in that repo's mise.toml, never here.
+
+[tools]
+# --- Runtimes (default versions; projects override locally) ---
+node = "26"
+deno = "latest"
+go = "latest"
+ruby = "latest"
+python = "latest"
+dotnet = "latest"
+
+# --- Editor ---
+neovim = "latest"
+
+# --- Language servers ---
+# Installed globally (NOT via Mason) so they're on PATH for every consumer:
+# nvim, Claude Code's LSP integration, scripts.
+"go:golang.org/x/tools/gopls" = "latest"      # Go
+lua-language-server = "latest"                # Lua (nvim config)
+"npm:@vtsls/language-server" = "latest"       # TypeScript/JavaScript
+"npm:basedpyright" = "latest"                 # Python (npm build avoids the
+                                              # pipx/python bootstrap circle)
+
+# --- CLI tools ---
+zoxide = "latest"      # smarter cd (z)
+ripgrep = "latest"     # rg — also powers nvim grep pickers
+fd = "latest"          # friendlier find — powers file pickers
+eza = "latest"         # ls replacement
+fzf = "latest"         # fuzzy filter for shell history/files
+bat = "latest"         # cat with syntax highlighting
+jq = "latest"          # JSON wrangling
+gh = "latest"          # GitHub CLI
+lazygit = "latest"     # git TUI
+"npm:hunkdiff" = "latest" # hunk — live diff review pane for agent changes
+starship = "latest"    # prompt
+tree-sitter = "latest" # CLI needed by nvim-treesitter (main) to build parsers
+sops = "latest"        # secrets
+age = "latest"         # encryption backend for sops
+tealdeer = "latest"    # tldr — quick command examples
+fastfetch = "latest"   # system info (neofetch successor)
+duckdb = "latest"      # ad-hoc SQL over CSV/Parquet/JSON
+doctl = "latest"       # DigitalOcean CLI (exploration, not deploys)
+antigravity-cli = "latest" # agy — Google Antigravity agent CLI
+powershell = "latest"  # pwsh — work scripts, same shell as Windows
+
+# --- Git hooks (global for `hk init` in new repos; repos pin their own) ---
+hk = "latest"          # git hook runner, config in hk.pkl
+pkl = "latest"         # hk.pkl config language
+
+# === Dotfiles ===============================================================
+# Sources live in the repo (dotfiles.root) at the same home-relative path (no `source`
+# needed). Default mode is symlink: editing the live file edits the repo.
+# Directories that also hold runtime junk (e.g. zsh history) are
+# linked file-by-file instead of as a whole.
+[dotfiles]
+"~/.zshenv" = { variants = [{ os = "unix" }] }
+"~/.config/zsh/.zshrc" = { variants = [{ os = "unix" }] }
+"~/.config/nvim" = { variants = [{ os = "unix" }] }
+"~/.config/git" = { variants = [{ os = "unix" }] }
+"~/.config/starship.toml" = { variants = [{ os = "unix" }] }
+"~/.claude/settings.json" = { variants = [{ os = "unix" }] }
+"~/.config/lazygit/config.yml" = { variants = [{ os = "unix" }] }
+"~/.config/btop" = { variants = [{ os = "unix" }] }
+# gh: settings only. hosts.yml (auth token) stays per machine: gh auth login
+"~/.config/gh/config.yml" = { variants = [{ os = "unix" }] }
+# Herdr.app: Mac keys = Mac defaults + the Windows/Linux shortcuts merged in.
+# Other OSes keep Herdr's own defaults (which are the Windows/Linux set).
+"~/.config/herdr-app/keys.json" = { variants = [{ os = "macos" }] }
+
+# === Bootstrap task (runs last in `mise bootstrap`; safe to repeat) ==========
+[tasks.bootstrap]
+description = "Clone zsh plugins and first-boot neovim"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+plugins="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
+if [ ! -d "$plugins/zsh-autosuggestions" ]; then
+  mkdir -p "$plugins"
+  git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions "$plugins/zsh-autosuggestions"
+fi
+nvim --headless "+lua vim.schedule(function() vim.cmd('qa!') end)" || \
+  echo "nvim first boot reported an issue: open nvim and check :messages"
+'''
+
+[settings]
+experimental = true
+dotfiles.root = "~/github/erlorenz/dotfiles"
