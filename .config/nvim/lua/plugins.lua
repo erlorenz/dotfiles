@@ -141,6 +141,9 @@ map("n", "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, { d
 map({ "n", "x" }, "<leader>sw", function() Snacks.picker.grep_word() end, { desc = "Grep word/selection" })
 
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
+-- Reviewing agent work: changed files, then every changed hunk
+map("n", "<leader>gs", function() Snacks.picker.git_status() end, { desc = "Changed files" })
+map("n", "<leader>gd", function() Snacks.picker.git_diff() end, { desc = "Changed hunks" })
 map("n", "<leader>gl", function() Snacks.picker.git_log_file() end, { desc = "File history" })
 map("n", "<leader>gb", function() Snacks.git.blame_line() end, { desc = "Blame line" })
 map({ "n", "x" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Open on GitHub" })

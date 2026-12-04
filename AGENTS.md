@@ -1,7 +1,43 @@
 # AGENTS.md
 
-Personal dotfiles for macOS, Windows + WSL, and Linux (Omarchy), managed by
-mise. Read `.github/README.md` for the full picture.
+Personal dotfiles, managed by mise, for three kinds of machine:
+
+- **macOS**
+- **WSL** (Linux inside Windows)
+- **Native Linux** (Omarchy)
+
+Read `.github/README.md` for the full picture.
+
+## How development happens here
+
+- **Agents do most of the coding.** The main dev environment is herdr running
+  coding agents. Configs should serve that workflow first.
+- **Neovim is for editing config and reviewing files**, not a full IDE. It
+  needs to open fast, read diffs and code well, and make quick edits.
+- **mise manages development tooling.** Every project repo pins its tools to
+  **exact versions** in its own `mise.toml` (e.g. `node = "22.11.0"`, never
+  `"22"` or `"latest"`). The global mise config is only for standard CLI
+  utilities and ad hoc tools, never for anything a project depends on.
+
+## Principles
+
+- **Same muscle memory everywhere.** Keybindings, aliases, and tool behavior
+  should match across all three platforms wherever possible. Before adding a
+  binding, check that it works (and doesn't collide) on macOS, in WSL behind
+  Windows Terminal, and on Omarchy/Hyprland. If a platform needs a different
+  key, map it so the *physical action* stays the same, and note why.
+- **Minimal and memorable.** Development here is mostly agent-driven and spread
+  across several machines, so configs should be small enough to hold in your
+  head. Prefer defaults over customization, built-in features over plugins,
+  and one good tool over several overlapping ones.
+- **Neovim stays lean.** Since it's for config editing and review, not
+  day-to-day coding, add a plugin only when it earns its place, and keep
+  the list short enough to recall from memory. Plugins go through the built-in
+  `vim.pack` (`.config/nvim/lua/plugins.lua`). Don't add lazy.nvim, distros
+  like LazyVim, or sprawling per-language setups.
+- **No sprawl.** Don't add config "just in case." When adding something, ask
+  whether an existing setting or tool already covers it, and remove what's
+  no longer used.
 
 ## ⚠️ This is a PUBLIC repository
 
@@ -53,4 +89,5 @@ owner immediately: the secret must be rotated, and history rewritten.
 - Per-OS: `variants = [{ os = "macos" | "linux" | "unix" }]` on an entry, or a
   runtime `$OSTYPE` / `$WSL_DISTRO_NAME` check in shell files.
 - Project-specific tools never go in the global mise config; they're pinned
-  in each project's `mise.toml`.
+  to exact versions in each project's `mise.toml` (see "How development
+  happens here").

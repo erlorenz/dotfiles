@@ -115,7 +115,11 @@ zd() {
 
 # Tools
 alias c='claude'
-alias cx='printf "\033[2J\033[3J\033[H" && claude --dangerously-skip-permissions'
+# Agents in their "auto" mode: a reviewer approves safe actions and stops
+# risky ones, instead of skipping every check.
+alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
+alias cy='codex --approve-for-me'  # Codex (Omarchy uses the same flag)
+alias ca='agy --mode auto'         # Antigravity
 alias oc='opencode'
 alias d='docker'
 

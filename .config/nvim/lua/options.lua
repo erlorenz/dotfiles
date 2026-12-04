@@ -30,7 +30,7 @@ vim.o.smartindent = true    -- auto-indent new lines based on syntax
 vim.o.undofile = true       -- persist undo history to disk: undo survives
                             -- closing and reopening a file
 vim.o.updatetime = 250      -- ms of idle before CursorHold / swap write;
-                            -- makes gitsigns and diagnostics feel snappier
+                            -- makes git signs and diagnostics feel snappier
 
 -- === Search ===============================================================
 
@@ -77,4 +77,23 @@ vim.cmd.packadd("nvim.difftool") -- :DiffTool a b — diff two files/dirs
 -- Flash the yanked text briefly so you can see what was copied
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function() vim.hl.on_yank() end,
+})
+
+-- Agents edit files behind nvim's back. 'autoread' (on by default) only
+-- notices when nvim checks, and focus events may not arrive through herdr,
+-- so check on entering a buffer and after a moment of idle too.
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  callback = function()
+    if vim.fn.getcmdwintype() == "" then vim.cmd("checktime") end
+  end,
+})
+
+-- Prose (agent plans, AGENTS.md, commit messages) reads better soft-wrapped
+-- at word boundaries; code keeps 'nowrap' from above.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown", "gitcommit", "text" },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
 })

@@ -26,15 +26,21 @@ map("n", "<C-j>", "<C-w>j", { desc = "Focus split down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Focus split up" })
 map("n", "<C-l>", "<C-w>l", { desc = "Focus split right" })
 
+-- jk leaves insert mode (no reach for <Esc>)
+map("i", "jk", "<Esc>", { desc = "Exit insert mode" })
+
 -- Move selected lines up/down and reindent (VS Code Alt+Up/Down, but for a
 -- visual selection). The '> markers mean "end of selection".
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+-- "x" = visual mode only. ("v" would also cover select mode, which snippet
+-- placeholders use, so typing J, K, < or > into a placeholder would fire
+-- these instead of inserting the character.)
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Keep the selection when indenting in visual mode, so you can hit > or <
 -- repeatedly (by default the selection drops after one shift)
-map("v", "<", "<gv", { desc = "Dedent and reselect" })
-map("v", ">", ">gv", { desc = "Indent and reselect" })
+map("x", "<", "<gv", { desc = "Dedent and reselect" })
+map("x", ">", ">gv", { desc = "Indent and reselect" })
 
 -- Diagnostics in a list you can jump through (VS Code "Problems" panel)
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics to loclist" })

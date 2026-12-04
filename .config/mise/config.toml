@@ -33,6 +33,7 @@ lua-language-server = "latest"                # Lua (nvim config)
 "npm:@vtsls/language-server" = "latest"       # TypeScript/JavaScript
 "npm:basedpyright" = "latest"                 # Python (npm build avoids the
                                               # pipx/python bootstrap circle)
+taplo = "latest"                              # TOML (mise config schemas)
 
 # --- CLI tools ---
 zoxide = "latest"      # smarter cd (z)
@@ -54,6 +55,7 @@ fastfetch = "latest"   # system info (neofetch successor)
 duckdb = "latest"      # ad-hoc SQL over CSV/Parquet/JSON
 doctl = "latest"       # DigitalOcean CLI (exploration, not deploys)
 antigravity-cli = "latest" # agy — Google Antigravity agent CLI
+codex = "latest"       # OpenAI Codex agent CLI
 powershell = "latest"  # pwsh — work scripts, same shell as Windows
 
 # --- Git hooks (global for `hk init` in new repos; repos pin their own) ---
@@ -97,4 +99,8 @@ nvim --headless "+lua vim.schedule(function() vim.cmd('qa!') end)" || \
 
 [settings]
 experimental = true
+# Supply-chain guard: "latest" resolves only to releases at least 7 days old,
+# so a hijacked package is usually caught before it lands here. Skip it once
+# (e.g. for an urgent fix) with: MISE_MINIMUM_RELEASE_AGE=0 mise up
+minimum_release_age = "7d"
 dotfiles.root = "~/github/erlorenz/dotfiles"
