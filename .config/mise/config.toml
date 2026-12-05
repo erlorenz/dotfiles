@@ -15,12 +15,12 @@
 
 [tools]
 # --- Runtimes (default versions; projects override locally) ---
-node = "26"
+node = "lts"          # newest LTS line, follows it when a new one lands
 deno = "latest"
 go = "latest"
 ruby = "latest"
 python = "latest"
-dotnet = "latest"
+dotnet = "10"         # LTS (even majors); bump by hand when the next LTS ships
 
 # --- Editor ---
 neovim = "latest"
