@@ -75,7 +75,6 @@ gitleaks = "latest"    # secret scanner (wired into hk pre-commit hook)
 "~/.config/nvim" = { variants = [{ os = "unix" }] }
 "~/.config/git" = { variants = [{ os = "unix" }] }
 "~/.config/starship.toml" = { variants = [{ os = "unix" }] }
-"~/.claude/settings.json" = { variants = [{ os = "unix" }] }
 "~/.config/lazygit/config.yml" = { variants = [{ os = "unix" }] }
 # gh: settings only. hosts.yml (auth token) stays per machine: gh auth login
 "~/.config/gh/config.yml" = { variants = [{ os = "unix" }] }

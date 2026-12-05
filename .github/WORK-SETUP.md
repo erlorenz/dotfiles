@@ -27,8 +27,15 @@ chsh -s "$(command -v zsh)"
 gh auth login
 ```
 
-WSL-only shell bits (explorer/clip aliases) switch on automatically via
-`$WSL_DISTRO_NAME` in `.zshrc`.
+WSL-only shell bits (`explorer`, `pbcopy`/`pbpaste`, `BROWSER=wslview`) switch
+on automatically via `$WSL_DISTRO_NAME` in `.zshrc`. `wslview` comes from
+`sudo apt install -y wslu`.
+
+Removed, restore if something breaks: the old WSL setup exported
+`CHROME_PATH=/usr/bin/google-chrome` in `.zshenv`. Nobody remembered what
+needed it (headless-browser tools such as Lighthouse or Puppeteer read it).
+If one of those can't find Chrome, put the export back in `.zshenv` (not
+`local.zsh`, which non-interactive shells never read).
 
 ## 3. Terminal
 

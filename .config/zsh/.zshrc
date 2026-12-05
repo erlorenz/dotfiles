@@ -137,6 +137,7 @@ zd() {
 # Tools
 # Agents in their "auto" mode: a reviewer approves safe actions and stops
 # risky ones, instead of skipping every check.
+alias c='claude'
 alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
 alias cy='printf "\033[2J\033[3J\033[H" && codex --approve-for-me'  # Codex (Omarchy uses the same flag)
 alias ca='printf "\033[2J\033[3J\033[H" && agy --mode auto'         # Antigravity
@@ -159,7 +160,24 @@ if [[ $OSTYPE == darwin* ]]; then
   source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 elif [[ -n $WSL_DISTRO_NAME ]]; then
   alias explorer='explorer.exe .'  # Windows Explorer at the current dir
-  alias clip='clip.exe'            # Windows clipboard (nvim uses OSC52)
+  # Links (gh auth login, etc.) open in the Windows browser. wslview: apt wslu
+  command -v wslview >/dev/null && export BROWSER=wslview
+fi
+
+# Clipboard pipes: pbcopy / pbpaste on every OS (native on macOS). Only for
+# pipes like `cat file | pbcopy`; nvim uses OSC52 and the terminal handles
+# mouse selection.
+if [[ -n $WSL_DISTRO_NAME ]]; then
+  # clip.exe and PowerShell assume the Windows codepage and mangle anything
+  # non-ASCII, so convert to/from UTF-8 explicitly.
+  pbcopy() { iconv -f UTF-8 -t UTF-16LE | clip.exe; }
+  pbpaste() {
+    powershell.exe -NoProfile -Command \
+      '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw' | tr -d '\r'
+  }
+elif [[ $OSTYPE == linux* ]] && command -v wl-copy >/dev/null; then
+  alias pbcopy='wl-copy'
+  alias pbpaste='wl-paste'
 fi
 
 # --- Tool Inits ---

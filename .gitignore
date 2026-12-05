@@ -1,1 +1,3 @@
 .DS_Store
+# ~/.config/mise is a symlink into this repo: keep a stray age key out
+.config/mise/age.txt

@@ -3,6 +3,11 @@
 #   git config --file ~/.gitconfig user.name  "..."
 #   git config --file ~/.gitconfig user.email "..."
 
+[user]
+	# Never guess an identity from the hostname: with no name/email set in
+	# ~/.gitconfig (or the repo), git refuses to commit instead.
+	useConfigOnly = true
+
 [alias]
 	co = checkout
 	br = branch
