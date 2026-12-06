@@ -23,7 +23,7 @@ python = "latest"
 dotnet = "10"         # LTS (even majors); bump by hand when the next LTS ships
 
 # --- Editor ---
-neovim = "latest"
+neovim = { version = "latest", minimum_release_age = "0s" }
 
 # --- Language servers ---
 # Installed globally (NOT via Mason) so they're on PATH for every consumer:
@@ -55,8 +55,9 @@ tealdeer = "latest"    # tldr — quick command examples
 fastfetch = "latest"   # system info (neofetch successor)
 duckdb = "latest"      # ad-hoc SQL over CSV/Parquet/JSON
 doctl = "latest"       # DigitalOcean CLI (exploration, not deploys)
-antigravity-cli = "latest" # agy — Google Antigravity agent CLI
-codex = "latest"       # OpenAI Codex agent CLI
+antigravity-cli = { version = "latest", minimum_release_age = "0s" } # agy — Google Antigravity agent CLI
+claude-code = { version = "latest", minimum_release_age = "0s" } # claude — Anthropic Claude Code CLI
+codex = { version = "latest", minimum_release_age = "0s" } # OpenAI Codex agent CLI
 powershell = "latest"  # pwsh — work scripts, same shell as Windows
 
 # --- Git hooks (global for `hk init` in new repos; repos pin their own) ---
