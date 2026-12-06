@@ -112,24 +112,6 @@ Tools on `latest` / `lts` only move when you run `mise up`; bootstrap and
 then (the 7-day release-age guard applies), or the config can outrun the
 installed tools, e.g. this nvim config needs 0.12.
 
-### One-time catch-up for machines set up before December 2026
-
-Applies to the Mac (done on the work WSL machine). After `dotpull`:
-
-```sh
-# 1. ~/.claude/settings.json was a link to a file that no longer exists here.
-#    Replace the dangling link with a real file from the last tracked version:
-rm ~/.claude/settings.json
-dots show 0fbce59:.claude/settings.json > ~/.claude/settings.json
-
-# 2. Switch ~/.gitconfig to the no-reply address (see above), or pushes fail.
-
-# 3. Catch the tools up, and confirm the links:
-mise up && mise dot status
-```
-
-Delete this section once every machine has done it.
-
 Work machine: see [WORK-SETUP.md](WORK-SETUP.md).
 
 ## Where things go (the rules)
