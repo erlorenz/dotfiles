@@ -138,7 +138,7 @@ zd() {
 alias c='claude'
 alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
 alias cy='codex --approve-for-me'
-alias ca='agy --dangerously-skip-permissions'
+alias ca='agy --mode auto'
 alias oc='opencode'
 alias d='docker'
 
