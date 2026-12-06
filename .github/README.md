@@ -31,6 +31,25 @@ mise dot status    # are all links in place?
 A yellow one-liner appears in new shells (max once/hour) if anything is
 uncommitted or unpushed — that's the reminder to `dotsync`.
 
+### When the two sides have diverged
+
+`dotsync` doesn't pull first. If another machine pushed since your last
+`dotpull`, it still commits locally, then the push is rejected
+(non-fast-forward). Your commit is safe; to finish:
+
+```sh
+dots pull --rebase   # replay your commit on top of the remote ones
+mise dot apply       # relink anything the other machine added
+dotsync              # nothing left to commit, so it just pushes
+```
+
+`dotpull` (`--ff-only`) refuses while you have uncommitted changes or local
+commits. `dotsync` first, then follow the steps above.
+
+If the rebase stops on a conflict (both machines edited the same lines):
+fix the file, `dots add <file>`, `dots rebase --continue`. To back out
+instead: `dots rebase --abort`.
+
 ## New machine
 
 **macOS**
