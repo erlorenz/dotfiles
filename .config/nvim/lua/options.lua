@@ -18,6 +18,8 @@ vim.o.wrap = false          -- don't soft-wrap long lines (code reads better;
 vim.o.termguicolors = true  -- 24-bit color; every modern terminal has it
 vim.o.winborder = "rounded" -- rounded borders on floating windows (hover
                             -- docs, etc.) — new in 0.11
+vim.o.splitright = true     -- open vertical splits to the right (matches Herdr)
+vim.o.splitbelow = true     -- open horizontal splits below (matches Herdr)
 
 -- === Editing ==============================================================
 

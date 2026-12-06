@@ -66,6 +66,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 
+    -- Built-in `gd` only searches the current file; use LSP when attached
+    vim.keymap.set("n", "gd", function() Snacks.picker.lsp_definitions() end, {
+      buffer = ev.buf,
+      desc = "Go to definition",
+    })
+
     -- Format-on-save for Go only: gofmt is the same everywhere. Other
     -- servers' formatters (ts_ls, lua_ls, taplo) would fight the project's
     -- own formatter (prettier, biome...) and add noise to agents' diffs.

@@ -8,7 +8,7 @@
 --   gri  - go to implementation
 --   gra  - code action              (VS Code Ctrl+.)
 --   K    - hover docs               (VS Code mouse-hover)
---   gd   - go to definition (classic vim, works via LSP tagfunc)
+--   <C-]> - jump to tag / LSP def   (gd is mapped to LSP in lsp.lua)
 --   ]d [d - next/prev diagnostic
 --   <C-w>v / <C-w>s - split vertical/horizontal; <C-w>hjkl - move between
 

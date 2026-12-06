@@ -125,7 +125,15 @@ clue.setup({
 
 -- Only the modules listed here are active; everything else stays off.
 require("snacks").setup({
-  picker = { enabled = true },   -- fuzzy finder (files, grep, LSP, ...)
+  picker = {
+    enabled = true,              -- fuzzy finder (files, grep, LSP, ...)
+    -- Show dotfiles (.config, .github, .claude); .gitignore is still respected.
+    -- Also avoids needing Snacks' Alt+h toggle (which Herdr uses for pane left).
+    sources = {
+      files = { hidden = true },
+      grep = { hidden = true },
+    },
+  },
   lazygit = { enabled = true },  -- lazygit in a float, themed to match
   indent = { enabled = true },   -- indent guides + current scope
   bigfile = { enabled = true },  -- huge files skip treesitter/LSP
