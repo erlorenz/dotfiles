@@ -1,1 +1,6 @@
 **/.claude/settings.local.json
+
+# mise local overrides hold secrets; never commit them
+mise.local.toml
+.mise.local.toml
+mise.*.local.toml
