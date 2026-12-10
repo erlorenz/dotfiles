@@ -178,6 +178,11 @@ elif [[ $OSTYPE == linux* ]] && command -v wl-copy >/dev/null; then
   alias pbpaste='wl-paste'
 fi
 
+# --- Azure ---
+# Azure SDK tools (sops, etc.) sign in as the `az login` user even when a
+# project puts application credentials in the shell.
+export AZURE_TOKEN_CREDENTIALS=AzureCLICredential
+
 # --- Tool Inits ---
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
