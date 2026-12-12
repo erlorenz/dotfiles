@@ -181,7 +181,7 @@ fi
 # --- Azure ---
 # Azure SDK tools (sops, etc.) sign in as the `az login` user even when a
 # project puts application credentials in the shell.
-export AZURE_TOKEN_CREDENTIALS=AzureCLICredential
+export AZURE_TOKEN_CREDENTIALS="${AZURE_TOKEN_CREDENTIALS:-AzureCLICredential}"
 
 # --- Tool Inits ---
 command -v mise >/dev/null && eval "$(mise activate zsh)"
