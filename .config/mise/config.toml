@@ -65,6 +65,7 @@ powershell = "latest"  # pwsh — work scripts, same shell as Windows
 hk = "latest"          # git hook runner, config in hk.pkl
 pkl = "latest"         # hk.pkl config language
 gitleaks = "latest"    # secret scanner (wired into hk pre-commit hook)
+postgres = "18"
 
 # === Dotfiles ===============================================================
 # Sources live in the repo (dotfiles.root) at the same home-relative path (no `source`
