@@ -183,6 +183,14 @@ fi
 # project puts application credentials in the shell.
 export AZURE_TOKEN_CREDENTIALS="${AZURE_TOKEN_CREDENTIALS:-AzureCLICredential}"
 
+# --- WSL DNS ---
+# WSL's DNS server refuses lookups that carry EDNS0, which Go programs (gh,
+# sops, ...) always send: "server misbehaving". Must precede the tool inits.
+# Check the kernel: shells under systemd (herdr) don't have WSL_DISTRO_NAME.
+if [[ -r /proc/sys/kernel/osrelease && $(</proc/sys/kernel/osrelease) == *microsoft* ]]; then
+  export GODEBUG="${GODEBUG:-netedns0=0}"
+fi
+
 # --- Tool Inits ---
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
